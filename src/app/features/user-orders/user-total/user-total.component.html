@@ -1,0 +1,7 @@
+
+<h3 *ngIf="ordersForUser$ | async as summary; else noSummary">
+    Total Orders Value: {{ summary.total | currency }}
+</h3>
+<ng-template #noSummary>
+    <h3>No orders for selected user</h3>
+</ng-template>

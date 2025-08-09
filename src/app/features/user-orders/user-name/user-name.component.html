@@ -1,0 +1,7 @@
+
+<h2 *ngIf="user$ | async as user; else noUser">
+    Selected User: {{ user.name }}
+</h2>
+<ng-template #noUser>
+    <h2>No user selected</h2>
+</ng-template>

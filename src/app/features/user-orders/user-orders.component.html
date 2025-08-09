@@ -1,0 +1,67 @@
+<div class="main">
+
+    <div class="main__display">
+        <app-user-name></app-user-name>
+        <div *ngIf="orders$ | async as orders">
+            <h4>Orders List (section 4.b)</h4>
+            <ul>
+                <li *ngFor="let order of orders">
+                    Order #{{order.id}} — Total: {{order.total | currency}}
+                </li>
+            </ul>
+            <p *ngIf="orders.length === 0">No orders for selected user.</p>
+        </div>
+        <app-user-total></app-user-total>
+    </div>
+
+    <p *ngIf="userSummary$ | async as summary" class="main__summary">
+        Name: {{ summary.name }} - Total: {{ summary.total }} (Section 4.c) 
+    </p>
+
+    <div class="main__usersSelect">
+        <span>Choose a user:</span>
+        <div class="main__usersSelect__btns" *ngIf="users$ | async as users">
+            <button *ngFor="let user of users" (click)="selectUser(user.id)" [class.active]="(selectedUserId$ | async) === user.id">
+                {{ user.name }}
+            </button>
+        </div>
+    </div>
+    <span>Actions:</span>
+    <div class="main__controls">
+        <button (click)="openUsersMng()" [class.active]="activePanel === 'add'">Add +</button>
+        <button (click)="toggleList()" [class.active]="activePanel === 'list'">Users List</button>
+    </div>
+
+    <div class="main__panels">
+
+        <div class="main__panel" *ngIf="addUser">
+            <h2>User Manager</h2>
+            <form (ngSubmit)="saveUser()">
+                <label>ID:</label>
+                <input type="number" [(ngModel)]="userForm.id" name="id" required />
+                <label>Name:</label>
+                <input type="text" [(ngModel)]="userForm.name" name="name" required />
+                <div class="main__formActions">
+                    <button type="submit">Save</button>
+                    <button type="button" (click)="resetForm()">Clean</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="main__panel" *ngIf="showList">
+            <h3>Users List</h3>
+            <ul>
+                <li *ngFor="let user of users$ | async">
+                    {{ user.id }} - {{ user.name }}
+                    <div class="main__userActions">
+                        <button (click)="editUser(user)">Edit</button>
+                        <button (click)="deleteUser(user.id)">Delete</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+
+</div>
